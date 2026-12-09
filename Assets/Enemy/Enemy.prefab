@@ -113,7 +113,7 @@ MonoBehaviour:
   enemyShotPrefab: {fileID: 7030548362927315061, guid: b4f6350e411c3dd42bf641f90bc50cd9, type: 3}
   firePoint: {fileID: 8576505384508797503}
   fireInterval: 0.9
-  scoreValue: 100
+  scoreValue: 250
 --- !u!70 &8675117410955784252
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

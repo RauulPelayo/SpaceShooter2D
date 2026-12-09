@@ -11,7 +11,6 @@ public class ScoreSystem : MonoBehaviour
 
     [Header("Canvas / Panel de aviso al llegar a la meta")]
     [SerializeField] private GameObject levelReadyPanel;
-    [SerializeField] private TextMeshProUGUI levelReadyMessageText;
     [SerializeField] private bool pauseGameWhenReady = true;
 
     [Header("Siguiente nivel")]
@@ -56,11 +55,6 @@ public class ScoreSystem : MonoBehaviour
     {
         levelPromptShown = true;
 
-        if (levelReadyMessageText != null)
-        {
-            levelReadyMessageText.text = $"¡{pointsToNextLevel} puntos alcanzados!\nYa puedes ir al Nivel 2";
-        }
-
         if (levelReadyPanel != null)
         {
             levelReadyPanel.SetActive(true);
@@ -86,20 +80,12 @@ public class ScoreSystem : MonoBehaviour
             {
                 SceneManager.LoadScene(nextIndex);
             }
-            else
-            {
-                Debug.LogWarning("No hay más escenas en Build Settings después del índice " + currentIndex);
-            }
             return;
         }
 
         if (!string.IsNullOrWhiteSpace(nextLevelSceneName))
         {
             SceneManager.LoadScene(nextLevelSceneName);
-        }
-        else
-        {
-            Debug.LogWarning("Asigna 'Next Level Scene Name' en el Inspector de ScoreSystem.");
         }
     }
 

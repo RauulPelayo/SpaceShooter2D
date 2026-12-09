@@ -111,4 +111,4 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   explosionFlashPrefab: {fileID: 6997701436008154263, guid: 80669643437c6834e8902e1e08b92a60, type: 3}
-  pointsPerEnemy: 100
+  pointsPerEnemy: 300
