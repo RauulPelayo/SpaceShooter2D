@@ -12,6 +12,13 @@ public class Ship : MonoBehaviour
     [SerializeField] private InputActionReference move;
     [SerializeField] private InputActionReference shot;
     [SerializeField] private InputActionReference bomb;
+    [Header("Bomba")]
+    [SerializeField] private GameObject bombPrefab;
+    [SerializeField] private Transform bombDropPoint;
+    [SerializeField] private float bombCooldown = 7.5f;
+
+    private bool mustDropBomb = false;
+    private float nextBombTime = 0f;
 
     [Header("Movimiento")]
     [SerializeField] private float moveSpeed = 10f;
@@ -38,7 +45,10 @@ public class Ship : MonoBehaviour
         if (bomb != null && bomb.action != null)
         {
             bomb.action.Enable();
+            bomb.action.started += OnBomb;
+
         }
+
     }
 
     private void OnDisable()
@@ -59,6 +69,7 @@ public class Ship : MonoBehaviour
 
         if (bomb != null && bomb.action != null)
         {
+            bomb.action.started -= OnBomb;
             bomb.action.Disable();
         }
     }
@@ -100,6 +111,34 @@ public class Ship : MonoBehaviour
             mustShot = false;
             TryShoot();
         }
+        if (mustDropBomb)
+        {
+            mustDropBomb = false;
+            TryDropBomb();
+        }
+
+    }
+    private void OnBomb(InputAction.CallbackContext context)
+    {
+        mustDropBomb = true;
+    }
+
+    private void TryDropBomb()
+    {
+        if (Time.time < nextBombTime)
+        {
+            return;
+        }
+
+        if (bombPrefab == null)
+        {
+            Debug.LogWarning("Bomb Prefab no asignado en Ship");
+            return;
+        }
+
+        Vector3 dropPos = bombDropPoint != null ? bombDropPoint.position : transform.position;
+        Instantiate(bombPrefab, dropPos, Quaternion.identity);
+        nextBombTime = Time.time + bombCooldown;
     }
 
 }

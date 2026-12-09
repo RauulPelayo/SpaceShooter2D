@@ -353,6 +353,9 @@ MonoBehaviour:
   move: {fileID: -9067260745309549059, guid: 238c85f715fb06e4caf574ba8b2451fd, type: 3}
   shot: {fileID: 6825971050468899864, guid: 238c85f715fb06e4caf574ba8b2451fd, type: 3}
   bomb: {fileID: 7216734678533234701, guid: 238c85f715fb06e4caf574ba8b2451fd, type: 3}
+  bombPrefab: {fileID: 1925595087719293662, guid: 5b8b3e8b102110c45b304f6590240a24, type: 3}
+  bombDropPoint: {fileID: 0}
+  bombCooldown: 7.5
   moveSpeed: 10
 --- !u!70 &142560371
 CapsuleCollider2D:
@@ -1530,7 +1533,7 @@ MonoBehaviour:
   enemyPrefab: {fileID: 152263009686238061, guid: 00e5ac0034b6eef4aa0c9971f4ff7344, type: 3}
   topLeft: {fileID: 737418432}
   bottomRight: {fileID: 1089761569}
-  spawnInterval: 0.5
+  spawnInterval: 0.8
 --- !u!1 &1083504735
 GameObject:
   m_ObjectHideFlags: 0
