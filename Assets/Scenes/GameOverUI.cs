@@ -16,7 +16,6 @@ public class GameOverUI : MonoBehaviour
 
     public void ShowGameOver()
     {
-        Debug.Log("ShowGameOver llamado. Panel asignado: " + (gameOverPanel != null));
 
         if (gameOverPanel != null)
         {

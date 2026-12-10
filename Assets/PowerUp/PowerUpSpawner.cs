@@ -20,7 +20,6 @@ public class PowerUpSpawner : MonoBehaviour
     {
         if (ammoPowerUpPrefab == null || topLeft == null || bottomRight == null)
         {
-            Debug.LogWarning("PowerUpSpawner: asigna ammoPowerUpPrefab, topLeft y bottomRight en el Inspector.");
         }
 
         SetNextSpawnTime();
@@ -52,7 +51,6 @@ public class PowerUpSpawner : MonoBehaviour
         Vector3 spawnPosition = new Vector3(randomX, topY, 0f);
 
         Instantiate(ammoPowerUpPrefab, spawnPosition, Quaternion.identity);
-        Debug.Log("Power-up spawneado en: " + spawnPosition);
     }
 
     private void SetNextSpawnTime()

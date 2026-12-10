@@ -66,7 +66,6 @@ public class ScoreSystem : MonoBehaviour
         }
     }
 
-    // Conecta este método al OnClick() del botón "Ir al Nivel 2"
     public void GoToNextLevel()
     {
         Time.timeScale = 1f;

@@ -7,11 +7,16 @@ public class Ship : MonoBehaviour
     [SerializeField] private GameObject shotPrefab;
     [SerializeField] private Transform firePoint;
     [SerializeField] private AmmoSystem ammoSystem;
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioClip shootClip;
+    [SerializeField][Range(0.8f, 1.2f)] private float pitchMin = 0.95f;
+    [SerializeField][Range(0.8f, 1.2f)] private float pitchMax = 1.05f;
 
     [Header("Input Actions")]
     [SerializeField] private InputActionReference move;
     [SerializeField] private InputActionReference shot;
     [SerializeField] private InputActionReference bomb;
+
     [Header("Bomba")]
     [SerializeField] private GameObject bombPrefab;
     [SerializeField] private Transform bombDropPoint;
@@ -25,6 +30,14 @@ public class Ship : MonoBehaviour
 
     private Vector2 rawMovement;
     private bool mustShot = false;
+
+    private void Awake()
+    {
+        if (sfxSource == null)
+        {
+            sfxSource = GetComponent<AudioSource>();
+        }
+    }
 
     private void OnEnable()
     {
@@ -46,9 +59,7 @@ public class Ship : MonoBehaviour
         {
             bomb.action.Enable();
             bomb.action.started += OnBomb;
-
         }
-
     }
 
     private void OnDisable()
@@ -83,41 +94,52 @@ public class Ship : MonoBehaviour
     {
         mustShot = true;
     }
+
     private void TryShoot()
     {
         if (ammoSystem == null)
         {
-            Debug.LogWarning("AmmoSystem no asignado en el Player");
             return;
         }
 
         if (!ammoSystem.TrySpendAmmo(1))
         {
-            Debug.Log("Sin balas");
             return;
         }
 
-        Instantiate(shotPrefab, firePoint.position, Quaternion.identity);
+        if (shotPrefab != null && firePoint != null)
+        {
+            Instantiate(shotPrefab, firePoint.position, Quaternion.identity);
+            PlayShootSound();
+        }
+    }
+
+    private void PlayShootSound()
+    {
+        if (sfxSource != null && shootClip != null)
+        {
+            sfxSource.pitch = Random.Range(pitchMin, pitchMax);
+            sfxSource.PlayOneShot(shootClip);
+        }
     }
 
     private void Update()
     {
-        // Movimiento del jugador
         transform.position += (Vector3)(rawMovement * moveSpeed) * Time.deltaTime;
 
-        // Disparo instanciando el prefab
         if (mustShot)
         {
             mustShot = false;
             TryShoot();
         }
+
         if (mustDropBomb)
         {
             mustDropBomb = false;
             TryDropBomb();
         }
-
     }
+
     private void OnBomb(InputAction.CallbackContext context)
     {
         mustDropBomb = true;
@@ -132,7 +154,6 @@ public class Ship : MonoBehaviour
 
         if (bombPrefab == null)
         {
-            Debug.LogWarning("Bomb Prefab no asignado en Ship");
             return;
         }
 
@@ -140,5 +161,4 @@ public class Ship : MonoBehaviour
         Instantiate(bombPrefab, dropPos, Quaternion.identity);
         nextBombTime = Time.time + bombCooldown;
     }
-
 }

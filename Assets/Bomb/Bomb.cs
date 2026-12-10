@@ -14,7 +14,6 @@ public class Bomb : MonoBehaviour
 
     private void Start()
     {
-        // Se queda estática donde se deja y espera fuseTime segundos
         StartCoroutine(ExplodeRoutine());
     }
 
@@ -22,14 +21,12 @@ public class Bomb : MonoBehaviour
     {
         yield return new WaitForSeconds(fuseTime);
 
-        // 1. Instancia el destello de 1 frame ajustado al tamaño del square
         if (explosionFlashPrefab != null)
         {
             GameObject flash = Instantiate(explosionFlashPrefab, transform.position, Quaternion.identity);
             flash.transform.localScale = new Vector3(explosionBoxSize.x, explosionBoxSize.y, 1f);
         }
 
-        // 2. Busca todas las naves dentro del área cuadrada centrada en la bomba
         Collider2D[] hits = Physics2D.OverlapBoxAll(transform.position, explosionBoxSize, 0f, enemyLayer);
         ScoreSystem scoreSystem = FindFirstObjectByType<ScoreSystem>();
 
@@ -49,7 +46,6 @@ public class Bomb : MonoBehaviour
             }
         }
 
-        // 3. Destruye la bomba
         Destroy(gameObject);
     }
 

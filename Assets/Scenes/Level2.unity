@@ -351,6 +351,10 @@ MonoBehaviour:
   shotPrefab: {fileID: 8030990303041968798, guid: 4193d6530a106634c826e40c2935c1cf, type: 3}
   firePoint: {fileID: 1441723854}
   ammoSystem: {fileID: 1493557548}
+  sfxSource: {fileID: 0}
+  shootClip: {fileID: 8300000, guid: 0dc3657da90632949b29e77ca667355b, type: 3}
+  pitchMin: 0.95
+  pitchMax: 1.05
   move: {fileID: -9067260745309549059, guid: 238c85f715fb06e4caf574ba8b2451fd, type: 3}
   shot: {fileID: 6825971050468899864, guid: 238c85f715fb06e4caf574ba8b2451fd, type: 3}
   bomb: {fileID: 7216734678533234701, guid: 238c85f715fb06e4caf574ba8b2451fd, type: 3}
@@ -2520,7 +2524,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 60, y: -286}
+  m_AnchoredPosition: {x: 34, y: -286}
   m_SizeDelta: {x: 173.6954, y: 32.3873}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2034426717
