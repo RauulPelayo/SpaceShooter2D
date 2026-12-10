@@ -1092,7 +1092,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -621.6738, y: -193.89807, z: 122.69559, w: -211.82335}
+  m_margin: {x: -646.8406, y: -193.89807, z: 139.47348, w: -211.82335}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
