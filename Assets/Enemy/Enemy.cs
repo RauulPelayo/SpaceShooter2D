@@ -8,17 +8,24 @@ public class Enemy : MonoBehaviour
     [SerializeField] private GameObject enemyShotPrefab;
     [SerializeField] private Transform firePoint;
     [SerializeField] private float fireInterval = 1.5f;
+
     [Header("Puntuación")]
     [SerializeField] private int scoreValue = 100;
 
+    [Header("Sonido de explosión")]
+    [SerializeField] private AudioClip explosionClip;
+    [SerializeField][Range(0f, 1f)] private float explosionVolume = 0.8f;
+    [SerializeField][Range(0.8f, 1.2f)] private float pitchMin = 0.9f;
+    [SerializeField][Range(0.8f, 1.2f)] private float pitchMax = 1.1f;
+
     private float fireTimer = 0f;
 
-    void Start()
+    private void Start()
     {
         Destroy(gameObject, lifeTime);
     }
 
-    void Update()
+    private void Update()
     {
         transform.position += Vector3.down * Time.deltaTime * speed;
 
@@ -53,6 +60,7 @@ public class Enemy : MonoBehaviour
                 scoreSystem.AddEnemyScore(scoreValue);
             }
 
+            PlayExplosionSound();
             Destroy(collision.gameObject);
             Destroy(gameObject);
             return;
@@ -66,8 +74,29 @@ public class Enemy : MonoBehaviour
                 gameOverUI.ShowGameOver();
             }
 
+            PlayExplosionSound();
             Destroy(collision.gameObject);
             Destroy(gameObject);
         }
+    }
+
+    private void PlayExplosionSound()
+    {
+        if (explosionClip == null)
+        {
+            return;
+        }
+
+        GameObject tempAudio = new GameObject("ExplosionAudio");
+        tempAudio.transform.position = transform.position;
+
+        AudioSource source = tempAudio.AddComponent<AudioSource>();
+        source.clip = explosionClip;
+        source.volume = explosionVolume;
+        source.pitch = Random.Range(pitchMin, pitchMax);
+        source.spatialBlend = 0f;
+        source.Play();
+
+        Destroy(tempAudio, explosionClip.length / Mathf.Abs(source.pitch) + 0.1f);
     }
 }
