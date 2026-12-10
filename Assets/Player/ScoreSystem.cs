@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 public class ScoreSystem : MonoBehaviour
 {
     [Header("Puntuación y progreso")]
-    [SerializeField] private int pointsPerEnemy = 100;
+    [SerializeField] private int pointsPerEnemy = 200;
     [SerializeField] private int pointsToNextLevel = 2000;
     [SerializeField] private TextMeshProUGUI scoreText;
 
@@ -14,7 +14,7 @@ public class ScoreSystem : MonoBehaviour
     [SerializeField] private bool pauseGameWhenReady = true;
 
     [Header("Siguiente nivel")]
-    [SerializeField] private string nextLevelSceneName = "Level2";
+    [SerializeField] private string nextLevelSceneName = "MainMenu";
     [SerializeField] private bool useBuildIndexInstead = false;
 
     private bool levelPromptShown;
